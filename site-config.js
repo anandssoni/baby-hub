@@ -5,20 +5,20 @@
 window.SITE = {
 
   /* ---- 1. Connection (Supabase > Project Settings > API) ---- */
-  supabaseUrl: '[PASTE PROJECT URL, like https://abcd1234.supabase.co]',
-  supabaseKey: '[PASTE PUBLISHABLE KEY, starts with sb_publishable_]',   // publishable key only. NEVER the secret / service_role key.
+  supabaseUrl: 'https://hcabxubxidqzdtefdcrq.supabase.co',
+  supabaseKey: 'sb_publishable_4Hq3sFjZDzZtIF8TQER1nQ_PdCq8Z3s',   // publishable key only. NEVER the secret / service_role key.
   cashfreeMode: 'sandbox',     // change to 'production' only after Cashfree activates your account
 
   /* ---- 2. Business details ---- */
   brand:       'Baby Hub',
-  legalName:   '[YOUR NAME or BUSINESS LEGAL NAME]',
-  email:       '[YOUR EMAIL]',
-  phone:       '[YOUR PHONE NUMBER]',
-  whatsapp:    '[YOUR WHATSAPP NUMBER, e.g. 919876543210]',   // shows the WhatsApp button on the site
-  address:     '[YOUR FULL BUSINESS ADDRESS WITH PINCODE]',
-  city:        '[YOUR CITY]',
+  legalName:   'Baby Hub',
+  email:       'anandsureshsoni@gmail.com',
+  phone:       '7405524820',
+  whatsapp:    '7405524820',   // shows the WhatsApp button on the site
+  address:     'A-19,20,21, baby hub , dr world mall , parvat patiya',
+  city:        'surat',
   hours:       'Monday to Saturday, 10 am to 7 pm IST',
-  url:         '[YOUR WEBSITE ADDRESS]',
+  url:         'https://anandssoni.github.io/baby-hub/',
 
   /* ---- 3. Shipping and returns (used in the policy pages) ---- */
   dispatchDays:'2',            // orders ship within this many business days
