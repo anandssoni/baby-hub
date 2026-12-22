@@ -15,7 +15,7 @@ window.SITE = {
   email:       'anandsureshsoni@gmail.com',
   phone:       '7405524820',
   whatsapp:    '7405524820',   // shows the WhatsApp button on the site
-  address:     'A-19,20,21, baby hub , dr world mall , parvat patiya',
+  address:     'A-19, 20, 22, Baby Hub, Ground Floor, Dr World Mall, Parvat Patiya, Surat, Gujarat - 395010',
   city:        'surat',
   hours:       'Monday to Saturday, 10 am to 7 pm IST',
   url:         'https://anandssoni.github.io/baby-hub/',
