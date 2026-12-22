@@ -245,8 +245,9 @@ select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
 <div class="ov" id="ov" hidden><div id="ovb" style="width:100%;display:flex;justify-content:center"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="site-config.js"></script>
 <script>
-/* ============ SETTINGS: edit these 4 lines, nothing else is needed ============ */
+/* ============ SETTINGS: normally you edit only site-config.js. These are a fallback. ============ */
 var CONFIG={
   SB_URL:'',            // your Supabase project URL, e.g. https://abcd1234.supabase.co
   SB_KEY:'',            // your Supabase "publishable" key (safe to keep here)
@@ -255,6 +256,13 @@ var CONFIG={
   SIZE_GUIDE:[['S','1-2 years'],['M','3-4 years'],['L','5-6 years'],['XL','7-8 years'],['2XL','8-9 years'],['3XL','9-10 years']]   // size chart shown on the site: [size, age]
 };
 /* ================================================================================ */
+(function(){var S=window.SITE||{};function ok(v){v=v==null?'':String(v).trim();return v&&v.charAt(0)!=='['}
+  if(ok(S.supabaseUrl))CONFIG.SB_URL=String(S.supabaseUrl).trim().replace(/\/+$/,'');
+  if(ok(S.supabaseKey))CONFIG.SB_KEY=String(S.supabaseKey).trim();
+  if(ok(S.cashfreeMode))CONFIG.CASHFREE_MODE=String(S.cashfreeMode).trim()==='production'?'production':'sandbox';
+  var w=ok(S.whatsapp)?String(S.whatsapp).replace(/\D/g,''):'';if(w.length===10)w='91'+w;if(w)CONFIG.WHATSAPP=w;
+  if(CONFIG.SHOP_NAME!==undefined){if(ok(S.brand))CONFIG.SHOP_NAME=S.brand;if(ok(S.address))CONFIG.SHOP_ADDR=S.address;if(ok(S.phone))CONFIG.SHOP_PHONE=S.phone}
+})();
 var $=function(i){return document.getElementById(i)};
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function R(n){return '₹'+Number(n).toLocaleString('en-IN')}
@@ -569,7 +577,7 @@ function drawOffer(){
     $('bandp').textContent='Each pack has 4 soft pieces. Pick any '+q+' packs, boys or girls, any sizes, for just '+R(x.price)+(one?' (a single pack is '+R(one)+')':'')+'. We apply the best price automatically in your basket.';
     $('bandbig').innerHTML='<small>ANY '+q+' PACKS</small>'+R(x.price)}}
 function minPrice(){var m=0;P.forEach(function(p){if(!m||p.price<m)m=p.price});return m}
-function drawHero(){var v=document.querySelectorAll('#hv .g'),L=P.slice(0,3);v.forEach(function(g,i){var p=L[i]||P[0];if(p)g.innerHTML=artSvg(p)})}
+function drawHero(){var v=document.querySelectorAll('#hv .g'),L=[['rocket','Boxer'],['hearts','Brief'],['rainbow','Brief']];v.forEach(function(g,i){g.innerHTML=garment(L[i][0],L[i][1])})}
 function drawGuide(){var g=CONFIG.SIZE_GUIDE||[];if(!g.length){$('sizeguide').hidden=true;return}$('sizeguide').hidden=false;$('sgt').innerHTML='<table><tr><th>Size</th><th>Age</th></tr>'+g.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'}).join('')+'</table>'}
 function drawWA(){var n=String(CONFIG.WHATSAPP||'').replace(/\D/g,'');if(n.length<11)return;var fw=$('fwa');if(fw){fw.href='https://wa.me/'+n+'?text='+encodeURIComponent('Hi Baby Hub, I need help.');fw.hidden=false}
   var a=document.createElement('a');a.className='wa';a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Chat with us on WhatsApp');a.href='https://wa.me/'+n+'?text='+encodeURIComponent('Hi Baby Hub, I need help with my order.');
