@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shipping, Returns and Refunds | Baby Hub</title><style>*{box-sizing:border-box}body{margin:0;background:#fffaf0;color:#14123a;font:17px/1.7 'Fredoka',ui-rounded,'Segoe UI',system-ui,sans-serif}
+header{border-bottom:1px solid #14123a;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a.b{color:#ff2d95;text-decoration:none;font:800 15px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+nav a{color:#14123a;text-decoration:none;margin-left:16px;font:14px system-ui,sans-serif}nav a:hover{color:#ff2d95}
+main{max-width:780px;margin:0 auto;padding:36px 20px 70px}h1{font-size:clamp(28px,6vw,40px);line-height:1.15;margin:0 0 6px;color:#14123a}
+.upd{color:#6a6890;font:13px system-ui,sans-serif;margin-bottom:28px}h2{font:700 20px system-ui,sans-serif;color:#ff2d95;margin:34px 0 8px}
+p,li{color:#14123a}li{margin:6px 0}a{color:#ff2d95}mark{background:#ffe600;color:#14123a;padding:0 4px;border-radius:3px}
+footer{border-top:1px solid #14123a;padding:22px 20px;text-align:center;color:#6a6890;font:13px system-ui,sans-serif}
+.note{border:1px solid #14123a;background:#fff6b8;padding:10px 14px;border-radius:10px;font:14px system-ui,sans-serif;margin-bottom:24px}</style><script src="site-config.js"></script></head><body>
+<header><a class="b" href="index.html">Baby Hub</a><nav><a href="refund-shipping.html">Shipping &amp; Returns</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav></header>
+<main><div id="todo" class="note" hidden>Some details on this page are still placeholders (highlighted in yellow). Fill them in <b>site-config.js</b>.</div><div id="doc">
+<h1>Shipping, Returns and Refunds</h1><div class="upd">Last updated: {{updated}}</div>
+
+<h2>Shipping</h2><ul>
+<li>We deliver across India.</li>
+<li>Orders are dispatched within <b>{{dispatchDays}} business days</b> of payment confirmation.</li>
+<li>Delivery usually takes <b>{{deliveryDays}} business days</b> after dispatch. Remote areas may take longer.</li>
+<li>{{shippingFee}}</li>
+<li>You will see your order status under <b>My orders</b> on the website. Tracking details are shared once your parcel ships.</li>
+<li>Please give a complete address and a working mobile number so the courier can reach you.</li></ul>
+<h2>Returns and size exchange</h2><p>Underwear is a hygiene product, so for safety we accept <b>unused, unwashed items with tags and original packaging</b> only, within <b>{{returnDays}} days</b> of delivery, for a <b>size exchange</b> or store credit (subject to stock). Items that have been worn or washed cannot be returned. Please contact us first; do not post items back without our confirmation.</p>
+<h2>Damaged, defective or wrong item</h2><ul>
+<li>If your parcel arrives damaged, leaking, or with the wrong product or size, tell us within <b>{{reportHours}} hours</b> of delivery.</li>
+<li>Please send your order number, clear photos of the product and packaging (please do not send photos of children; a photo of the garment alone is enough) to <a href="mailto:{{email}}">{{email}}</a> or WhatsApp {{whatsapp}}.</li>
+<li>After we verify it, we will send a replacement or refund you, whichever you prefer (subject to stock).</li></ul>
+<h2>Cancellations</h2><p>You can cancel an order <b>before it is dispatched</b> by contacting us. A cancelled, paid order is refunded in full.</p>
+<h2>Refunds</h2><ul><li>Approved refunds go back to the <b>original payment method</b>.</li><li>They usually reach you in <b>{{refundDays}} business days</b> after approval. Your bank may take a little longer to show it.</li><li>If a payment was deducted but your order was not confirmed, we will refund it in the same time frame.</li></ul>
+<h2>Need help?</h2><p>Email <a href="mailto:{{email}}">{{email}}</a>, call {{phone}} or WhatsApp {{whatsapp}}. We are available {{hours}}.</p>
+</div></main><footer>&copy; {{brand}}. All rights reserved.</footer><script>
+(function(){var S=window.SITE||{};function v(k){var x=S[k];if(x==null)return '{{'+k+'}}';x=String(x);return x.charAt(0)==='['?'<mark>'+x+'</mark>':x}
+function go(){var d=document.getElementById('doc');d.innerHTML=d.innerHTML.replace(/\{\{(\w+)\}\}/g,function(_,k){return v(k)});
+if(document.querySelector('#doc mark')){var n=document.getElementById('todo');if(n)n.hidden=false}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+</script></body></html>
