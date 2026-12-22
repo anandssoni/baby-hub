@@ -19,6 +19,7 @@ window.SITE = {
   city:        'surat',
   hours:       'Monday to Saturday, 10 am to 7 pm IST',
   url:         'https://anandssoni.github.io/baby-hub/',
+instagram:   '@_babyhub',  
 
   /* ---- 3. Shipping and returns (used in the policy pages) ---- */
   dispatchDays:'2',            // orders ship within this many business days
