@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ff2d95">
+<title>Shop Billing</title>
+<style>
+:root{--ink:#14123a;--pink:#ff2d95;--cyan:#00e5ff;--lime:#b6ff00;--yel:#ffe600;--bg:#fffaf0;--mut:#6a6890;--red:#d6004c;--grn:#0a8a3a}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:10px;padding:10px 12px;-webkit-appearance:none;appearance:none}
+input:focus,select:focus{outline:3px solid var(--cyan)}
+label{display:block;font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin:10px 0 4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--yel);border:2px solid var(--ink);border-radius:12px;padding:10px 16px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.pink{background:var(--pink);color:#fff}.btn.cyan{background:var(--cyan)}.btn.lime{background:var(--lime)}.btn.white{background:#fff}.btn.red{background:#ffd6e5}
+.btn.sm{padding:6px 11px;font-size:14px;box-shadow:2px 2px 0 var(--ink)}.btn.block{width:100%}.btn[disabled]{opacity:.55;pointer-events:none}
+.card{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px;margin-bottom:10px}
+.flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.mut{color:var(--mut);font-size:13px}.err{color:var(--red);font-weight:700;min-height:1.2em}.ok{color:var(--grn);font-weight:700}
+.pill{display:inline-block;border:2px solid var(--ink);border-radius:99px;padding:0 9px;font-size:12px;font-weight:700;background:#fff}
+.pill.low{background:#ffd6e5}.pill.zero{background:var(--red);color:#fff}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--ink);padding:8px 12px;display:flex;align-items:center;gap:10px}
+header b{font-size:18px;color:var(--pink)}header .btn{margin-left:auto}
+main{max-width:980px;margin:0 auto;padding:12px 12px 90px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:#fff;border-top:2px solid var(--ink);padding-bottom:env(safe-area-inset-bottom,0)}
+nav.tabs button{flex:1;border:0;background:none;padding:12px 4px;font-weight:700;font-size:14px}nav.tabs button.on{background:var(--pink);color:#fff}
+.th{width:48px;height:48px;border-radius:8px;border:2px solid var(--ink);object-fit:cover;background:var(--yel);flex:none}
+.res{display:flex;gap:10px;align-items:center;padding:8px;border-bottom:1px solid #ddd;cursor:pointer;width:100%;background:#fff;border-left:0;border-right:0;border-top:0;text-align:left}
+.res:hover{background:#fff6b8}
+.line{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed #ccc}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}
+.qty button{width:34px;height:34px;border:0;background:var(--yel);font-size:20px;font-weight:700}.qty span{min-width:34px;text-align:center;font-weight:700}
+.tot{font-size:26px;font-weight:800}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{border:2px solid var(--ink);background:#fff;border-radius:99px;padding:5px 12px;font-weight:700}.chips button.on{background:var(--pink);color:#fff}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(20,18,58,.6);display:flex;align-items:flex-start;justify-content:center;padding:12px;overflow-y:auto}.ov[hidden]{display:none}
+.md{background:#fff;border:3px solid var(--ink);border-radius:18px;width:100%;max-width:460px;padding:16px;margin:auto;position:relative}
+.md h2{margin:0 0 6px;font-size:22px}.x{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);background:var(--yel);font-size:20px;font-weight:700}
+#cam{width:100%;border-radius:12px;background:#000;max-height:60vh;object-fit:cover}
+.toast{position:fixed;left:50%;top:64px;transform:translate(-50%,-14px);background:var(--ink);color:#fff;border-radius:99px;padding:10px 18px;font-weight:700;z-index:90;opacity:0;pointer-events:none;transition:.2s;max-width:92vw;text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
+.say{background:#f4ffd1;border:2px dashed var(--ink);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14px}
+.rc{font:13px/1.35 "Courier New",monospace;color:#000}.rc h3{margin:0;text-align:center;font-size:16px}.rc .c{text-align:center}.rc hr{border:0;border-top:1px dashed #000;margin:6px 0}
+.rc table{width:100%;border-collapse:collapse}.rc td{vertical-align:top;padding:1px 0}.rc td:last-child{text-align:right;white-space:nowrap}
+.rc .t td{font-weight:700;font-size:15px}
+#prt{display:none}
+.bcw svg{display:block;width:100%;height:100%}
+.lbls{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.lb{border:1px dashed #999;padding:2mm;text-align:center;font:11px/1.2 Arial,sans-serif;page-break-inside:avoid;color:#000}.lb b{display:block;font-size:12px}.lb svg{width:100%;height:12mm}
+@media print{body>*:not(#prt){display:none!important}#prt{display:block!important}}
+</style></head><body>
+<header><b>🧸 Shop Billing</b><span class="mut" id="who"></span><button class="btn sm white" id="out" hidden>Log out</button></header>
+<main id="m"></main>
+<nav class="tabs" id="tabs" hidden><button data-t="bill">🧾 Bill</button><button data-t="stock">📦 Stock</button><button data-t="hist">📊 Bills</button></nav>
+<div class="ov" id="ov" hidden><div id="ovb" style="width:100%"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div id="prt"></div>
+<script src="site-config.js"></script>
+<script>
+/* ============ normally you edit only site-config.js (same Supabase project as Baby Hub) ============ */
+var CONFIG={
+  SB_URL:'', SB_KEY:'',
+  SHOP_NAME:'Baby Hub', SHOP_ADDR:'', SHOP_PHONE:'',
+  FOOTER:'Thank you! Visit again.'
+};
+/* ======================================================================== */
+(function(){var S=window.SITE||{};function ok(v){v=v==null?'':String(v).trim();return v&&v.charAt(0)!=='['}
+  if(ok(S.supabaseUrl))CONFIG.SB_URL=String(S.supabaseUrl).trim().replace(/\/+$/,'');
+  if(ok(S.supabaseKey))CONFIG.SB_KEY=String(S.supabaseKey).trim();
+  if(ok(S.cashfreeMode))CONFIG.CASHFREE_MODE=String(S.cashfreeMode).trim()==='production'?'production':'sandbox';
+  var w=ok(S.whatsapp)?String(S.whatsapp).replace(/\D/g,''):'';if(w.length===10)w='91'+w;if(w)CONFIG.WHATSAPP=w;
+  if(CONFIG.SHOP_NAME!==undefined){if(ok(S.brand))CONFIG.SHOP_NAME=S.brand;if(ok(S.address))CONFIG.SHOP_ADDR=S.address;if(ok(S.phone))CONFIG.SHOP_PHONE=S.phone}
+})();
+var $=function(i){return document.getElementById(i)},M=$('m');
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function R(n){return '₹'+Number(n).toLocaleString('en-IN')}
+var tt;function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2600)}
+function beep(){try{var a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.frequency.value=880;o.connect(a.destination);o.start();setTimeout(function(){o.stop();a.close()},110)}catch(e){}}
+
+/* ---------- Supabase ---------- */
+var S=null;try{S=JSON.parse(localStorage.getItem('shop_s')||'null')}catch(e){}
+function api(path,o,raw,retry){o=o||{};var h={apikey:CONFIG.SB_KEY};if(!raw)h['Content-Type']='application/json';if(S&&S.access_token&&path.indexOf('/auth/v1/token')<0)h.Authorization='Bearer '+S.access_token;o.headers=Object.assign(h,o.headers||{});
+  return fetch(CONFIG.SB_URL+path,o).then(function(r){return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}
+    if(r.status===401&&!retry&&S&&S.refresh_token&&path.indexOf('/auth/')<0){return api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:S.refresh_token})},false,true).then(function(n){S={access_token:n.access_token,refresh_token:n.refresh_token,user_id:S.user_id,email:S.email};sv();return api(path,o,raw,true)},function(){S=null;sv();throw new Error('Session expired. Log in again.')})}
+    if(!r.ok)throw new Error(j&&(j.msg||j.message||j.error_description||j.error)||('HTTP '+r.status));return j})})}
+function sv(){try{if(S)localStorage.setItem('shop_s',JSON.stringify(S));else localStorage.removeItem('shop_s')}catch(e){}}
+function rpc(fn,a){return api('/rest/v1/rpc/'+fn,{method:'POST',body:JSON.stringify(a||{})})}
+
+/* ---------- login ---------- */
+function boot(){
+  if(!CONFIG.SB_URL){M.innerHTML='<div class="card"><b>Setup baaki hai</b><p>Is file me upar <code>CONFIG</code> me <code>SB_URL</code> aur <code>SB_KEY</code> bharo.</p></div>';return}
+  if(!S){$('tabs').hidden=true;$('out').hidden=true;$('who').textContent='';
+    M.innerHTML='<form class="card" id="lf" style="max-width:380px;margin:30px auto"><h2 style="margin:0 0 4px">Login</h2><p class="mut">Admin email aur password (jo Baby Hub admin ke liye banaya).</p><label>Email</label><input id="em" type="email" autocomplete="username"><label>Password</label><input id="pw" type="password" autocomplete="current-password"><p class="err" id="er"></p><button class="btn pink block">Login</button></form>';
+    $('lf').onsubmit=function(e){e.preventDefault();$('er').textContent='';api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('em').value.trim(),password:$('pw').value})}).then(function(r){S={access_token:r.access_token,refresh_token:r.refresh_token,user_id:r.user.id,email:r.user.email};sv();boot()},function(x){$('er').textContent=/invalid|credential/i.test(x.message)?'Email ya password galat hai.':x.message})};return}
+  $('out').hidden=false;$('who').textContent=S.email||'';
+  api('/rest/v1/profiles?select=is_admin&id=eq.'+S.user_id).then(function(a){
+    if(!a||!a[0]||!a[0].is_admin){M.innerHTML='<div class="card"><b>Ye account admin nahi hai.</b><p class="mut">Baby Hub setup ke Step 3 wali SQL se ise admin banao.</p></div>';return}
+    $('tabs').hidden=false;tab(localStorage.getItem('shop_tab')||'bill')},function(x){if(/JWT|expired|Session/i.test(x.message)){S=null;sv();boot()}else M.innerHTML='<p class="err">'+esc(x.message)+'</p>'})}
+$('out').onclick=function(){S=null;sv();CART=[];boot()};
+var TAB='bill';
+function tab(t){TAB=t;try{localStorage.setItem('shop_tab',t)}catch(e){}document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});({bill:vBill,stock:vStock,hist:vHist})[t]()}
+$('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)tab(b.dataset.t)});
+function fail(x){M.innerHTML='<p class="err">'+esc(x.message)+'</p>'}
+function openOv(h){$('ovb').innerHTML=h;$('ov').hidden=false;document.body.style.overflow='hidden'}
+function closeOv(){stopCam();$('ov').hidden=true;$('ovb').innerHTML='';document.body.style.overflow=''}
+$('ov').addEventListener('click',function(e){if(e.target===$('ov')||e.target.closest('[data-x]'))closeOv()});
+
+/* ---------- Code 128 barcode (drawn by us, nothing to install) ---------- */
+var C128=["11011001100", "11001101100", "11001100110", "10010011000", "10010001100", "10001001100", "10011001000", "10011000100", "10001100100", "11001001000", "11001000100", "11000100100", "10110011100", "10011011100", "10011001110", "10111001100", "10011101100", "10011100110", "11001110010", "11001011100", "11001001110", "11011100100", "11001110100", "11101101110", "11101001100", "11100101100", "11100100110", "11101100100", "11100110100", "11100110010", "11011011000", "11011000110", "11000110110", "10100011000", "10001011000", "10001000110", "10110001000", "10001101000", "10001100010", "11010001000", "11000101000", "11000100010", "10110111000", "10110001110", "10001101110", "10111011000", "10111000110", "10001110110", "11101110110", "11010001110", "11000101110", "11011101000", "11011100010", "11011101110", "11101011000", "11101000110", "11100010110", "11101101000", "11101100010", "11100011010", "11101111010", "11001000010", "11110001010", "10100110000", "10100001100", "10010110000", "10010000110", "10000101100", "10000100110", "10110010000", "10110000100", "10011010000", "10011000010", "10000110100", "10000110010", "11000010010", "11001010000", "11110111010", "11000010100", "10001111010", "10100111100", "10010111100", "10010011110", "10111100100", "10011110100", "10011110010", "11110100100", "11110010100", "11110010010", "11011011110", "11011110110", "11110110110", "10101111000", "10100011110", "10001011110", "10111101000", "10111100010", "11110101000", "11110100010", "10111011110", "10111101110", "11101011110", "11110101110", "11010000100", "11010010000", "11010011100"],C128STOP='11000111010';
+function code128(txt){var vals,start;txt=String(txt);
+  if(/^\d+$/.test(txt)&&txt.length%2===0){start=105;vals=[];for(var i=0;i<txt.length;i+=2)vals.push(+txt.substr(i,2))}
+  else{start=104;vals=txt.split('').map(function(c){return c.charCodeAt(0)-32})}
+  var sum=start;vals.forEach(function(v,i){sum+=v*(i+1)});var all=[start].concat(vals,[sum%103]);
+  var bits=all.map(function(v){return C128[v]}).join('')+C128STOP+'11',x=10,w='',i=0;
+  while(i<bits.length){if(bits[i]==='1'){var j=i;while(bits[j]==='1')j++;w+='<rect x="'+(x+i)+'" y="0" width="'+(j-i)+'" height="40"/>';i=j}else i++}
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(bits.length+20)+' 40" preserveAspectRatio="none" fill="#000" shape-rendering="crispEdges">'+w+'</svg>'}
+
+/* ---------- camera barcode scanner ---------- */
+var camStream=null,camTimer=null,zx=null;
+function stopCam(){clearInterval(camTimer);camTimer=null;if(zx){try{zx.reset()}catch(e){}zx=null}if(camStream){camStream.getTracks().forEach(function(t){t.stop()});camStream=null}}
+function scanOpen(onCode){
+  openOv('<div class="md"><button class="x" data-x type="button" aria-label="Close">×</button><h2>Scan karo</h2><p class="mut">Sticker ke barcode ko camera ke saamne rakho.</p><video id="cam" playsinline muted></video><p class="mut" id="cmsg"></p><div class="flex"><input id="cman" placeholder="Ya code type karo" inputmode="numeric" style="flex:1"><button class="btn sm" id="cgo" type="button">OK</button></div><button class="btn block lime" data-x type="button" style="margin-top:10px">Done</button></div>');
+  var last='',lastT=0;function got(c){var n=Date.now();if(c===last&&n-lastT<1800)return;last=c;lastT=n;onCode(c)}
+  $('cgo').onclick=function(){var v=$('cman').value.trim();if(v){got(v);$('cman').value=''}};
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('cmsg').textContent='Is browser me camera nahi khulta. Code type karo.';return}
+  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false}).then(function(st){
+    camStream=st;var v=$('cam');if(!v){stopCam();return}v.srcObject=st;v.play();
+    if('BarcodeDetector' in window){var det=new BarcodeDetector({formats:['code_128','qr_code','ean_13','ean_8','upc_a']});
+      camTimer=setInterval(function(){if(v.readyState<2)return;det.detect(v).then(function(r){if(r&&r[0])got(r[0].rawValue)}).catch(function(){})},250)}
+    else{$('cmsg').textContent='Scanner load ho raha hai…';var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.20.0/umd/index.min.js';
+      s.onload=function(){try{zx=new ZXing.BrowserMultiFormatReader();zx.decodeFromVideoElement(v,function(res){if(res)got(res.getText())});$('cmsg').textContent=''}catch(e){$('cmsg').textContent='Scanner nahi chala. Code type karo.'}};
+      s.onerror=function(){$('cmsg').textContent='Scanner load nahi hua. Code type karo.'};document.head.appendChild(s)}
+  },function(){$('cmsg').textContent='Camera ki permission do (browser ke address bar me), ya code type karo.'})}
+
+/* ---------- BILL ---------- */
+var CART=[],DISC=0,CUST={name:'',phone:'',mode:'Cash'},ITEMS=null;
+function loadItems(){return api('/rest/v1/shop_items?select=*&active=eq.true&order=name.asc&limit=1000').then(function(a){ITEMS=a||[];return ITEMS})}
+function itemBy(id){return (ITEMS||[]).filter(function(i){return i.id===id})[0]}
+function sub(){return CART.reduce(function(n,l){var i=itemBy(l.id);return n+(i?i.price*l.qty:0)},0)}
+function costSum(){return CART.reduce(function(n,l){var i=itemBy(l.id);return n+(i?i.cost*l.qty:0)},0)}
+function addItem(i){if(i.qty<=0){toast('⚠ '+i.name+': stock khatam hai');return false}var l=CART.filter(function(x){return x.id===i.id})[0];
+  if(l){if(l.qty+1>i.qty){toast('⚠ Sirf '+i.qty+' bache hain');return false}l.qty++}else CART.push({id:i.id,qty:1});beep();return true}
+function vBill(){
+  (ITEMS?Promise.resolve():loadItems()).then(function(){drawBill()},fail)}
+function drawBill(){
+  var s=sub(),d=Math.min(DISC,s),t=s-d,warn=CART.length&&t<costSum();
+  M.innerHTML='<div class="card"><div class="flex"><input id="q" placeholder="Naam ya code se dhundo" autocomplete="off" style="flex:1;min-width:150px"><button class="btn cyan" id="sc" type="button">📷 Scan</button></div><div id="sr"></div></div>'+
+  '<div class="card"><b>Bill ('+CART.reduce(function(n,l){return n+l.qty},0)+' pieces)</b>'+(CART.length?CART.map(function(l,k){var i=itemBy(l.id);if(!i)return '';return '<div class="line">'+(i.image_url?'<img class="th" src="'+esc(i.image_url)+'" alt="">':'<span class="th"></span>')+'<div><b>'+esc(i.name)+'</b> <span class="mut">'+esc(i.size||'')+'</span><br><span class="mut">'+R(i.price)+' each</span></div><div style="text-align:right"><div class="qty"><button data-a="dec" data-k="'+k+'" type="button">−</button><span>'+l.qty+'</span><button data-a="inc" data-k="'+k+'" type="button">+</button></div><div><b>'+R(i.price*l.qty)+'</b></div></div></div>'}).join(''):'<p class="mut">Abhi kuch nahi. Scan karo ya naam se dhundo.</p>')+'</div>'+
+  '<div class="card"><div class="flex sp"><span>Subtotal</span><b>'+R(s)+'</b></div>'+
+  '<label>Discount</label><div class="flex"><div class="chips" id="pc">'+[5,10,15,20].map(function(p){return '<button type="button" data-p="'+p+'">'+p+'%</button>'}).join('')+'</div><input id="dc" type="number" min="0" inputmode="numeric" placeholder="₹" value="'+(d||'')+'" style="width:90px"><button class="btn lime" id="mic" type="button">🎤 Bolo</button></div>'+
+  '<div class="flex" style="margin-top:8px"><input id="vt" placeholder="Ya likho: 10 percent discount / 50 kam / total 500" style="flex:1"><button class="btn sm" id="vgo" type="button">OK</button></div><div id="say"></div>'+
+  '<div class="flex sp" style="margin-top:10px"><span>Total</span><span class="tot">'+R(t)+'</span></div>'+(warn?'<p class="err">⚠ Ye total aapke cost ('+R(costSum())+') se kam hai.</p>':'')+
+  '<div class="grid2"><div><label>Customer (optional)</label><input id="cn" value="'+esc(CUST.name)+'"></div><div><label>Phone (WhatsApp ke liye)</label><input id="cp" type="tel" inputmode="numeric" maxlength="10" value="'+esc(CUST.phone)+'"></div></div>'+
+  '<label>Payment</label><div class="chips" id="pm">'+['Cash','UPI','Card'].map(function(m){return '<button type="button" data-m="'+m+'" class="'+(CUST.mode===m?'on':'')+'">'+m+'</button>'}).join('')+'</div>'+
+  '<p class="err" id="er"></p><button class="btn pink block" id="mk" type="button" '+(CART.length?'':'disabled')+'>Bill banao →</button>'+(CART.length?'<button class="btn white block" id="clr" type="button" style="margin-top:8px">Bill saaf karo</button>':'')+'</div>';
+  var q=$('q');q.oninput=function(){var v=q.value.trim().toLowerCase(),box=$('sr');if(!v){box.innerHTML='';return}
+    var ex=ITEMS.filter(function(i){return i.code===v})[0];if(ex){if(addItem(ex)){q.value='';drawBill();$('q').focus()}return}
+    var r=ITEMS.filter(function(i){return (i.name+' '+(i.size||'')).toLowerCase().indexOf(v)>=0}).slice(0,8);
+    box.innerHTML=r.length?r.map(function(i){return '<button class="res" data-i="'+i.id+'" type="button">'+(i.image_url?'<img class="th" src="'+esc(i.image_url)+'" alt="">':'<span class="th"></span>')+'<span style="flex:1"><b>'+esc(i.name)+'</b> <span class="mut">'+esc(i.size||'')+'</span><br><span class="mut">'+R(i.price)+'</span></span><span class="pill '+(i.qty<=0?'zero':i.qty<=i.low_at?'low':'')+'">'+i.qty+' left</span></button>'}).join(''):'<p class="mut">Nahi mila.</p>'};
+  $('sr').onclick=function(e){var b=e.target.closest('[data-i]');if(b&&addItem(itemBy(b.dataset.i))){DISC=Math.min(DISC,sub());drawBill()}};
+  M.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){var l=CART[+b.dataset.k],i=itemBy(l.id);if(b.dataset.a==='inc'){if(l.qty+1>i.qty)return toast('⚠ Sirf '+i.qty+' bache hain');l.qty++}else{l.qty--;if(l.qty<1)CART.splice(+b.dataset.k,1)}DISC=Math.min(DISC,sub());drawBill()}});
+  $('sc').onclick=function(){scanOpen(function(c){var i=ITEMS.filter(function(x){return x.code===c})[0];if(!i){toast('Code '+c+' nahi mila');return}if(addItem(i)){toast('✓ '+i.name+' '+(i.size||''));DISC=Math.min(DISC,sub());drawBillKeepCam()}})};
+  $('pc').onclick=function(e){var b=e.target.closest('[data-p]');if(!b)return;DISC=Math.round(sub()*(+b.dataset.p)/100);drawBill()};
+  $('dc').onchange=function(){DISC=Math.max(0,Math.min(sub(),Math.round(+this.value||0)));drawBill()};
+  $('cn').oninput=function(){CUST.name=this.value};
+  $('cp').oninput=function(){this.value=this.value.replace(/\D/g,'');CUST.phone=this.value};
+  $('pm').onclick=function(e){var b=e.target.closest('[data-m]');if(b){CUST.mode=b.dataset.m;M.querySelectorAll('#pm button').forEach(function(x){x.classList.toggle('on',x===b)})}};
+  $('mic').onclick=function(){listen(function(t){runCmd(t)})};$('vgo').onclick=function(){var v=$('vt').value.trim();if(v)runCmd(v)};
+  $('vt').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();$('vgo').click()}};
+  $('mk').onclick=confirmBill;var c=$('clr');if(c)c.onclick=function(){if(confirm('Poora bill saaf karna hai?')){CART=[];DISC=0;drawBill()}}}
+function drawBillKeepCam(){drawBill()}
+/* ---------- voice ---------- */
+var VL='en-IN';
+function listen(cb){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Is browser me voice nahi chalti. Chrome use karo ya neeche likho.');return}
+  var r=new SR();r.lang=VL;r.interimResults=false;r.maxAlternatives=1;var b=$('mic');if(b)b.textContent='🎤 Sun raha hoon…';
+  r.onresult=function(e){cb(e.results[0][0].transcript)};r.onerror=function(e){toast(e.error==='not-allowed'?'Mic ki permission do.':'Voice samajh nahi aayi, dobara bolo.')};r.onend=function(){var b=$('mic');if(b)b.textContent='🎤 Bolo'};
+  try{r.start()}catch(e){}}
+var NW={'ek':1,'one':1,'एक':1,'do':2,'two':2,'दो':2,'teen':3,'three':3,'तीन':3,'char':4,'chaar':4,'four':4,'चार':4,'panch':5,'paanch':5,'five':5,'पांच':5,'पाँच':5,'chhe':6,'chhah':6,'che':6,'six':6,'छह':6,'छः':6,'saat':7,'seven':7,'सात':7,'aath':8,'eight':8,'आठ':8,'nau':9,'nine':9,'नौ':9,'das':10,'ten':10,'दस':10,'gyarah':11,'eleven':11,'ग्यारह':11,'barah':12,'twelve':12,'बारह':12,'terah':13,'thirteen':13,'तेरह':13,'chaudah':14,'fourteen':14,'चौदह':14,'pandrah':15,'fifteen':15,'पंद्रह':15,'solah':16,'sixteen':16,'सोलह':16,'satrah':17,'seventeen':17,'सत्रह':17,'atharah':18,'eighteen':18,'अठारह':18,'unnis':19,'nineteen':19,'उन्नीस':19,'bees':20,'twenty':20,'बीस':20,'pachis':25,'pacchis':25,'पच्चीस':25,'tees':30,'thirty':30,'तीस':30,'chalis':40,'forty':40,'चालीस':40,'pachas':50,'fifty':50,'पचास':50,'saath':60,'sixty':60,'साठ':60,'sattar':70,'seventy':70,'सत्तर':70,'assi':80,'eighty':80,'अस्सी':80,'nabbe':90,'ninety':90,'नब्बे':90};
+var HUN={'sau':1,'hundred':1,'सौ':1,'सो':1},THO={'hazaar':1,'hazar':1,'thousand':1,'हजार':1,'हज़ार':1};
+var FILL=/(kar|kr|bana|bna|de|rakh|rakho|kardo|bnado|banado)\s*(do|dena|dijiye|दो)|कर\s*दो|दे\s*दो|बना\s*दो|रख\s*दो/g;
+function numIn(t){t=t.toLowerCase().replace(FILL,' ').replace(/[०-९]/g,function(c){return c.charCodeAt(0)-2406});var m=t.match(/\d+(\.\d+)?/);if(m)return Math.round(parseFloat(m[0]));
+  var tk=t.toLowerCase().split(/[\s,.-]+/),tot=0,cur=0,any=false;tk.forEach(function(w){if(NW[w]!=null){cur+=NW[w];any=true}else if(HUN[w]){cur=(cur||1)*100;any=true}else if(THO[w]){tot+=(cur||1)*1000;cur=0;any=true}});return any?tot+cur:null}
+function parseCmd(t){var x=t.toLowerCase(),n=numIn(t);
+  var pct=/percent|per cent|pratishat|pratishath|prathishat|%|प्रतिशत|परसेंट|पर्सेंट|फीसदी|fisadi/.test(x);
+  var dw=/discount|chhoot|chhut|off|kam|less|minus|डिस्काउंट|छूट|कम/.test(x);
+  var tw=/total|final|poora|pura|kul|टोटल|फाइनल|पूरा|कुल/.test(x);
+  if(/bill|बिल/.test(x)&&/bana|banao|bnao|karo|kar do|kardo|बना|करो|कर दो/.test(x)&&n==null)return {act:'bill'};
+  if(n==null)return null;
+  if(pct)return {act:'disc',kind:'pct',val:n};
+  if(tw&&!dw)return {act:'disc',kind:'total',val:n};
+  if(dw||/rupaye|rupee|rs|₹|रुपये|रुपए/.test(x))return {act:'disc',kind:'amt',val:n};
+  return null}
+function runCmd(t){var p=parseCmd(t),s=sub(),say=$('say');
+  if(!p){if(say)say.innerHTML='<div class="say">Suna: “'+esc(t)+'”<br>Samajh nahi aaya. Aise bolo: “10 percent discount”, “50 rupaye kam”, “total 500 kar do”, “bill bana do”.</div>';return}
+  if(p.act==='bill'){if(!CART.length){toast('Bill khaali hai');return}confirmBill();return}
+  if(!CART.length){toast('Pehle maal add karo');return}
+  var d=p.kind==='pct'?Math.round(s*p.val/100):p.kind==='total'?s-p.val:p.val;
+  if(d<0){if(say)say.innerHTML='<div class="say">Total '+R(p.val)+' subtotal ('+R(s)+') se zyada hai, discount nahi lag sakta.</div>';return}
+  d=Math.min(d,s);DISC=d;drawBill();$('say').innerHTML='<div class="say">Suna: “'+esc(t)+'”<br>✓ Discount '+R(d)+(p.kind==='pct'?' ('+p.val+'%)':'')+' lagaya. Total '+R(s-d)+'. Galat ho to badal do.</div>'}
+/* ---------- make the bill ---------- */
+function confirmBill(){
+  if(!CART.length)return;var s=sub(),d=Math.min(DISC,s),t=s-d;
+  openOv('<div class="md"><button class="x" data-x type="button" aria-label="Close">×</button><h2>Bill confirm karo</h2>'+CART.map(function(l){var i=itemBy(l.id);return '<div class="flex sp"><span>'+l.qty+'× '+esc(i.name)+' '+esc(i.size||'')+'</span><b>'+R(i.price*l.qty)+'</b></div>'}).join('')+'<hr>'+(d?'<div class="flex sp"><span>Discount</span><b>−'+R(d)+'</b></div>':'')+'<div class="flex sp"><span>Total ('+esc(CUST.mode)+')</span><span class="tot">'+R(t)+'</span></div><p class="err" id="cer"></p><button class="btn pink block" id="ok" type="button">✓ Confirm, bill banao</button></div>');
+  $('ok').onclick=function(){var b=this;b.disabled=true;
+    rpc('shop_make_bill',{p_items:CART.map(function(l){return {id:l.id,qty:l.qty}}),p_discount:d,p_customer:CUST.name,p_phone:CUST.phone,p_mode:CUST.mode,p_note:null}).then(function(r){r=Array.isArray(r)?r[0]:r;
+      var rc={bill_no:r.bill_no,created_at:new Date().toISOString(),customer:CUST.name,phone:CUST.phone,pay_mode:CUST.mode,subtotal:r.subtotal,discount:r.discount,total:r.total,lines:CART.map(function(l){var i=itemBy(l.id);return {name:i.name,size:i.size,qty:l.qty,price:i.price}})};
+      CART=[];DISC=0;CUST={name:'',phone:'',mode:CUST.mode};ITEMS=null;showReceipt(rc)},function(x){b.disabled=false;$('cer').textContent=x.message;ITEMS=null;if(TAB==='bill')vBill()})}}
+function rcHtml(b){return '<div class="rc"><h3>'+esc(CONFIG.SHOP_NAME)+'</h3>'+(CONFIG.SHOP_ADDR?'<div class="c">'+esc(CONFIG.SHOP_ADDR)+'</div>':'')+(CONFIG.SHOP_PHONE?'<div class="c">Ph: '+esc(CONFIG.SHOP_PHONE)+'</div>':'')+'<hr><div>Bill: <b>'+esc(b.bill_no)+'</b></div><div>'+new Date(b.created_at).toLocaleString('en-IN')+'</div>'+(b.customer?'<div>Customer: '+esc(b.customer)+'</div>':'')+'<hr><table>'+b.lines.map(function(l){return '<tr><td>'+esc(l.name)+(l.size?' ('+esc(l.size)+')':'')+'<br>'+l.qty+' x '+l.price+'</td><td>'+(l.qty*l.price)+'</td></tr>'}).join('')+'</table><hr><table><tr><td>Subtotal</td><td>'+b.subtotal+'</td></tr>'+(b.discount?'<tr><td>Discount</td><td>-'+b.discount+'</td></tr>':'')+'<tr class="t"><td>TOTAL</td><td>Rs '+b.total+'</td></tr></table><div>Paid by: '+esc(b.pay_mode)+'</div><hr><div class="c">'+esc(CONFIG.FOOTER||'')+'</div></div>'}
+function rcText(b){return '*'+CONFIG.SHOP_NAME+'*\nBill: '+b.bill_no+'\n'+new Date(b.created_at).toLocaleString('en-IN')+'\n\n'+b.lines.map(function(l){return l.qty+' x '+l.name+(l.size?' ('+l.size+')':'')+' = Rs '+(l.qty*l.price)}).join('\n')+'\n\nSubtotal: Rs '+b.subtotal+(b.discount?'\nDiscount: -Rs '+b.discount:'')+'\n*Total: Rs '+b.total+'*\n\n'+(CONFIG.FOOTER||'')}
+var PW=localStorage.getItem('shop_pw')||'80';
+function printHtml(h,page){var st=document.getElementById('pstyle');if(!st){st=document.createElement('style');st.id='pstyle';document.head.appendChild(st)}st.textContent='@media print{@page{'+page+'}}';$('prt').innerHTML=h;setTimeout(function(){window.print()},60)}
+var LASTR=null;
+function showReceipt(b){LASTR=b;
+  openOv('<div class="md"><button class="x" data-x type="button" aria-label="Close">×</button><div class="ok">✓ Bill ban gaya</div><div class="card" style="margin-top:8px;max-height:46vh;overflow:auto">'+rcHtml(b)+'</div><div class="flex"><span class="mut">Paper:</span><div class="chips" id="pw">'+['58','80'].map(function(w){return '<button type="button" data-w="'+w+'" class="'+(PW===w?'on':'')+'">'+w+' mm</button>'}).join('')+'</div></div><div class="grid2" style="margin-top:8px"><button class="btn cyan" id="pr" type="button">🖨 Print / PDF</button><button class="btn lime" id="wa" type="button">WhatsApp</button></div><button class="btn pink block" data-x type="button" style="margin-top:8px">Naya bill</button></div>');
+  $('pw').onclick=function(e){var x=e.target.closest('[data-w]');if(x){PW=x.dataset.w;try{localStorage.setItem('shop_pw',PW)}catch(e){}$('pw').querySelectorAll('button').forEach(function(y){y.classList.toggle('on',y===x)})}};
+  $('pr').onclick=function(){printHtml(rcHtml(b),'size:'+PW+'mm auto;margin:2mm')};
+  $('wa').onclick=function(){var p=(b.phone||'').replace(/\D/g,'');window.open('https://wa.me/'+(p.length===10?'91'+p:'')+'?text='+encodeURIComponent(rcText(b)),'_blank')};
+  if(TAB==='bill')vBill()}
+/* ---------- STOCK ---------- */
+var SQ='';
+function vStock(){M.innerHTML='<p class="mut">Loading…</p>';loadItems().then(drawStock,fail)}
+function drawStock(){
+  var tv=ITEMS.reduce(function(n,i){return n+i.cost*i.qty},0),tq=ITEMS.reduce(function(n,i){return n+i.qty},0),low=ITEMS.filter(function(i){return i.qty<=i.low_at}).length;
+  M.innerHTML='<div class="card"><div class="flex sp"><div><b>'+tq+'</b> pieces · <b>'+ITEMS.length+'</b> items<br><span class="mut">Stock ki cost: '+R(tv)+'</span></div><div>'+(low?'<span class="pill low">'+low+' kam stock</span>':'')+'</div></div><div class="flex" style="margin-top:8px"><input id="sq" placeholder="Dhundo" value="'+esc(SQ)+'" style="flex:1"><button class="btn pink" id="ad" type="button">+ Naya item</button></div></div><div id="sl"></div>';
+  function list(){var v=SQ.toLowerCase(),a=ITEMS.filter(function(i){return !v||(i.name+' '+(i.size||'')+' '+i.code).toLowerCase().indexOf(v)>=0});
+    $('sl').innerHTML=a.length?a.map(function(i){return '<div class="card"><div class="flex">'+(i.image_url?'<img class="th" src="'+esc(i.image_url)+'" alt="">':'<span class="th"></span>')+'<div style="flex:1;min-width:140px"><b>'+esc(i.name)+'</b> <span class="mut">'+esc(i.size||'')+'</span><br><span class="mut">Code '+esc(i.code)+' · Cost '+R(i.cost)+' · Bechna '+R(i.price)+'</span></div><span class="pill '+(i.qty<=0?'zero':i.qty<=i.low_at?'low':'')+'">'+i.qty+' pcs</span></div><div class="flex" style="margin-top:8px"><button class="btn sm" data-e="'+i.id+'" type="button">Edit</button><button class="btn sm lime" data-s="'+i.id+'" type="button">+ Stock</button><button class="btn sm cyan" data-l="'+i.id+'" type="button">🏷 Label</button></div></div>'}).join(''):'<p class="mut">Koi item nahi. "+ Naya item" dabao.</p>'}
+  list();$('sq').oninput=function(){SQ=this.value;list()};$('ad').onclick=function(){itemForm()};
+  $('sl').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.e)itemForm(itemBy(b.dataset.e));else if(b.dataset.s)addStock(itemBy(b.dataset.s));else if(b.dataset.l)labelForm(itemBy(b.dataset.l))}}
+function addStock(i){openOv('<form class="md" id="sf"><button class="x" data-x type="button" aria-label="Close">×</button><h2>+ Stock</h2><p>'+esc(i.name)+' '+esc(i.size||'')+' (abhi '+i.qty+')</p><label>Kitne naye piece aaye?</label><input id="n" type="number" min="1" inputmode="numeric" required><p class="err" id="er"></p><button class="btn pink block">Add karo</button></form>');
+  $('sf').onsubmit=function(e){e.preventDefault();var n=Math.round(+$('n').value);if(!(n>0))return;api('/rest/v1/shop_items?id=eq.'+i.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({qty:i.qty+n})}).then(function(){closeOv();toast('✓ '+n+' piece add hue');ITEMS=null;vStock()},function(x){$('er').textContent=x.message})}}
+function shrink(file,max){return new Promise(function(res,rej){var im=new Image(),u=URL.createObjectURL(file);im.onload=function(){var k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej(new Error('Photo nahi padh payi'))},'image/jpeg',0.8)};im.onerror=function(){rej(new Error('Photo nahi khul payi'))};im.src=u})}
+function itemForm(p){p=p||{qty:0,low_at:3};var isNew=!p.id;
+  openOv('<form class="md" id="f"><button class="x" data-x type="button" aria-label="Close">×</button><h2>'+(isNew?'Naya item':'Item edit')+'</h2><label>Naam</label><input id="n" required value="'+esc(p.name)+'" placeholder="e.g. Rocket Boxer"><div class="grid2"><div><label>Size</label><input id="z" value="'+esc(p.size)+'" placeholder="3-4 Y"></div><div><label>Piece kitne</label><input id="q" type="number" inputmode="numeric" value="'+esc(p.qty)+'"></div></div><div class="grid2"><div><label>Kharid (cost) ₹</label><input id="c" type="number" min="0" inputmode="numeric" required value="'+esc(p.cost)+'"></div><div><label>Bechne ka ₹</label><input id="pr" type="number" min="0" inputmode="numeric" required value="'+esc(p.price)+'"></div></div><label>Kam stock alert (itne ya kam bache to)</label><input id="l" type="number" min="0" value="'+esc(p.low_at)+'"><label>Photo (camera se khicho)</label>'+(p.image_url?'<img class="th" id="pv" src="'+esc(p.image_url)+'" alt="">':'<img class="th" id="pv" hidden alt="">')+'<input id="im" type="file" accept="image/*" capture="environment"><label style="display:flex;gap:8px;align-items:center;text-transform:none"><input id="ac" type="checkbox" style="width:auto" '+(p.active===false?'':'checked')+'> Active (bill me dikhe)</label><p class="err" id="er"></p><button class="btn pink block">Save</button></form>');
+  $('im').onchange=function(){var f=this.files[0];if(f){$('pv').src=URL.createObjectURL(f);$('pv').hidden=false}};
+  $('f').onsubmit=function(e){e.preventDefault();var b=this.querySelector('.pink');b.disabled=true;$('er').textContent='Save ho raha hai…';var f=$('im').files[0];
+    var up=f?shrink(f,900).then(function(bl){var path='shop/'+Date.now()+'-'+Math.random().toString(36).slice(2,7)+'.jpg';return api('/storage/v1/object/product-images/'+path,{method:'POST',body:bl,headers:{'Content-Type':'image/jpeg','x-upsert':'true'}},true).then(function(){return CONFIG.SB_URL+'/storage/v1/object/public/product-images/'+path})}):Promise.resolve(p.image_url||null);
+    up.then(function(url){var row={name:$('n').value.trim(),size:$('z').value.trim()||null,qty:Math.round(+$('q').value||0),cost:Math.round(+$('c').value||0),price:Math.round(+$('pr').value||0),low_at:Math.round(+$('l').value||0),image_url:url,active:$('ac').checked};
+      if(isNew)return rpc('shop_next_code').then(function(code){row.code=String(code);return api('/rest/v1/shop_items',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(row)})});
+      return api('/rest/v1/shop_items?id=eq.'+p.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(row)})}).then(function(){closeOv();toast('✓ Save ho gaya');ITEMS=null;vStock()},function(x){b.disabled=false;$('er').textContent=x.message})}}
+function labelForm(i){openOv('<form class="md" id="lf2"><button class="x" data-x type="button" aria-label="Close">×</button><h2>Barcode sticker</h2><p>'+esc(i.name)+' '+esc(i.size||'')+' · Code '+esc(i.code)+'</p><div class="card" style="text-align:center"><div class="bcw" style="height:46px">'+code128(i.code)+'</div><b>'+esc(i.code)+'</b></div><label>Kitne sticker?</label><input id="n" type="number" min="1" max="200" value="'+Math.max(1,i.qty)+'"><button class="btn pink block" style="margin-top:10px">🖨 Print (A4 sticker sheet / paper)</button></form>');
+  $('lf2').onsubmit=function(e){e.preventDefault();var n=Math.max(1,Math.min(200,Math.round(+$('n').value||1))),h='<div class="lbls">';for(var k=0;k<n;k++)h+='<div class="lb"><b>'+esc(i.name)+(i.size?' · '+esc(i.size):'')+'</b>'+code128(i.code)+'<div>'+esc(i.code)+' · '+R(i.price)+'</div></div>';printHtml(h+'</div>','size:A4;margin:8mm')}}
+/* ---------- BILL HISTORY ---------- */
+function vHist(){M.innerHTML='<p class="mut">Loading…</p>';api('/rest/v1/shop_bills?select=*,shop_bill_items(*)&order=created_at.desc&limit=100').then(function(a){a=a||[];
+  var td=new Date().toDateString(),today=a.filter(function(b){return !b.void&&new Date(b.created_at).toDateString()===td});
+  var sale=today.reduce(function(n,b){return n+b.total},0),prof=today.reduce(function(n,b){return n+b.total-b.shop_bill_items.reduce(function(m,l){return m+l.cost*l.qty},0)},0);
+  M.innerHTML='<div class="card"><b>Aaj</b><div class="grid2" style="margin-top:6px"><div><span class="mut">Bikri</span><div class="tot">'+R(sale)+'</div></div><div><span class="mut">Munafa (approx)</span><div class="tot" style="color:'+(prof<0?'var(--red)':'var(--grn)')+'">'+R(prof)+'</div></div></div><span class="mut">'+today.length+' bill</span></div>'+
+  (a.length?a.map(function(b){return '<div class="card" style="'+(b.void?'opacity:.55':'')+'"><div class="flex sp"><b>'+esc(b.bill_no)+(b.void?' <span class="pill zero">cancelled</span>':'')+'</b><b>'+R(b.total)+'</b></div><div class="mut">'+new Date(b.created_at).toLocaleString('en-IN')+' · '+esc(b.pay_mode)+(b.customer?' · '+esc(b.customer):'')+'</div><div class="mut">'+b.shop_bill_items.map(function(l){return l.qty+'× '+esc(l.name)+(l.size?' '+esc(l.size):'')}).join(', ')+'</div><div class="flex" style="margin-top:6px"><button class="btn sm cyan" data-r="'+b.id+'" type="button">Dekho / print</button>'+(b.void?'':'<button class="btn sm red" data-v="'+b.id+'" type="button">Cancel bill</button>')+'</div></div>'}).join(''):'<p class="mut">Abhi koi bill nahi.</p>');
+  M.onclick=function(e){var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.r){var x=a.filter(function(y){return y.id===b.dataset.r})[0];showReceipt({bill_no:x.bill_no,created_at:x.created_at,customer:x.customer,phone:x.phone,pay_mode:x.pay_mode,subtotal:x.subtotal,discount:x.discount,total:x.total,lines:x.shop_bill_items.map(function(l){return {name:l.name,size:l.size,qty:l.qty,price:l.price}})})}
+    else if(b.dataset.v&&confirm('Ye bill cancel karna hai? Maal wapas stock me chala jayega.'))rpc('shop_void_bill',{p_id:b.dataset.v}).then(function(){ITEMS=null;toast('Bill cancel ho gaya');vHist()},function(x){toast(x.message)})}},fail)}
+boot();
+</script></body></html>
