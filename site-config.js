@@ -23,7 +23,7 @@ window.SITE = {
   /* ---- 3. Shipping and returns (used in the policy pages) ---- */
   dispatchDays:'2',            // orders ship within this many business days
   deliveryDays:'5 to 7',       // delivery time after dispatch, in business days
-  shippingFee: 'Shipping is free on all orders.',   // change to your real shipping charge
+  shippingFee: 'A flat delivery charge of Rs 99 applies to every order.',   // keep in step with the fee set in the admin panel
   returnDays:  '7',            // size-exchange window after delivery, in days
   reportHours: '48',           // customer must report damaged / wrong item within this many hours
   refundDays:  '5 to 7',       // business days to refund to the original payment method
