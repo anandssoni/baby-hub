@@ -18,7 +18,7 @@ window.SITE = {
   address:     'A-19, 20, 21, Baby Hub, Ground Floor, Dr World Mall, Parvat Patiya, Surat, Gujarat - 395010',
   city:        'surat',
   hours:       'Monday to Saturday, 10 am to 7 pm IST',
-  url:         'https://anandssoni.github.io/baby-hub/',
+ url:         'https://baby-hub.store',
 instagram:   '@_babyhub',  
 
   /* ---- 3. Shipping and returns (used in the policy pages) ---- */
