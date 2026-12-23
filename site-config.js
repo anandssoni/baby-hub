@@ -8,6 +8,7 @@ window.SITE = {
   supabaseUrl: 'https://hcabxubxidqzdtefdcrq.supabase.co',
   supabaseKey: 'sb_publishable_4Hq3sFjZDzZtIF8TQER1nQ_PdCq8Z3s',   // publishable key only. NEVER the secret / service_role key.
   cashfreeMode: 'sandbox',     // change to 'production' only after Cashfree activates your account
+   ga4: 'G-6HRYRMHFN8',
 
   /* ---- 2. Business details ---- */
   brand:       'Baby Hub',
